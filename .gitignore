@@ -1,0 +1,3 @@
+.vercel
+*.py
+__pycache__/
