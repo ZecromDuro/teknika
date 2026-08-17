@@ -637,54 +637,6 @@
     }
     .parcours strong { color: var(--text); }
 
-    /* ── DIAGNOSTIC ────────────────────────────────────── */
-    #diagnostic { background: var(--bg2); }
-    .diag-box {
-      background: var(--card-bg); border: 1px solid var(--card-line);
-      border-radius: 8px; padding: 2rem 1.7rem;
-      box-shadow: 0 6px 28px rgba(10,10,26,.07); max-width: 700px; margin: 0 auto;
-    }
-    .diag-etape { display: none; }
-    .diag-etape.active { display: block; animation: diagIn .35s ease both; }
-    @keyframes diagIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    .diag-q {
-      font-family: 'Big Shoulders Display', sans-serif; font-weight: 700;
-      font-size: 1.6rem; line-height: 1.2; margin-bottom: 1.2rem;
-    }
-    .diag-opts { display: flex; flex-direction: column; gap: .6rem; }
-    .diag-opt {
-      text-align: left; background: var(--bg); border: 1px solid var(--card-line);
-      border-radius: 6px; padding: .95rem 1.1rem; cursor: pointer;
-      font-family: 'Outfit', sans-serif; font-size: .95rem; color: var(--text);
-      transition: border-color .22s, background .22s, transform .22s;
-    }
-    .diag-opt:hover {
-      border-color: var(--blue); background: rgba(37,98,255,.05); transform: translateX(4px);
-    }
-    .diag-opt small { display: block; color: var(--text-muted); font-size: .78rem; margin-top: .18rem; }
-    .diag-progres { display: flex; gap: .4rem; margin-bottom: 1.5rem; }
-    .diag-barre { flex: 1; height: 3px; border-radius: 2px; background: rgba(10,10,26,.1); transition: background .3s; }
-    .diag-barre.faite { background: linear-gradient(90deg, var(--blue), var(--violet)); }
-    .diag-verdict { font-size: .95rem; line-height: 1.7; color: var(--text-dim); }
-    .diag-verdict h4 {
-      font-family: 'Big Shoulders Display', sans-serif; font-weight: 700;
-      font-size: 1.9rem; line-height: 1.15; color: var(--text); margin-bottom: .8rem;
-    }
-    .diag-verdict .ligne {
-      display: flex; gap: .7rem; padding: .7rem 0; border-bottom: 1px solid var(--card-line);
-    }
-    .diag-verdict .ligne:last-of-type { border-bottom: none; }
-    .diag-verdict .cle {
-      font-family: 'Jura', sans-serif; font-size: .72rem; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--text-muted); min-width: 120px; padding-top: .2rem;
-    }
-    .diag-verdict .val { color: var(--text); font-weight: 500; }
-    .diag-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
-    .diag-relancer {
-      background: none; border: none; cursor: pointer; font-family: 'Outfit', sans-serif;
-      font-size: .85rem; color: var(--text-muted); text-decoration: underline;
-    }
-
     /* ── MODÈLE ÉCONOMIQUE ─────────────────────────────── */
     .modele-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -704,11 +656,6 @@
     }
     .modele-txt { font-size: .9rem; line-height: 1.6; color: var(--text-dim); }
 
-    @media (max-width: 640px) {
-      .diag-box { padding: 1.5rem 1.2rem; }
-      .diag-verdict .ligne { flex-direction: column; gap: .2rem; }
-      .diag-verdict .cle { min-width: 0; }
-    }
   </style>
 </head>
 <body>
@@ -733,8 +680,7 @@
   <p class="hero-sub">Logiciels de gestion sur mesure — ERP, caisse et stock. Pour les entreprises et les commerces de Côte d'Ivoire.</p>
 
   <div class="hero-ctas">
-    <a href="#diagnostic" class="btn-primary">Trouver ma solution</a>
-    <a href="#niveaux" class="btn-secondary">Voir les solutions</a>
+    <a href="#niveaux" class="btn-primary">Voir les solutions</a>
   </div>
   <div class="scroll-hint">Scroll</div>
 </section>
@@ -760,54 +706,6 @@
     <p class="section-body a-up d4" style="margin-top:1rem">
       Basés à Abidjan, nous restons également une agence de communication digitale : identité visuelle, vidéo, réseaux sociaux. Un outil de gestion qui tourne et une image qui tient debout, c'est le même métier — donner à votre activité les moyens d'être prise au sérieux.
     </p>
-  </div>
-</section>
-
-<div class="sep"></div>
-
-<!-- DIAGNOSTIC -->
-<section id="diagnostic">
-  <div class="container">
-    <p class="section-label a-up" style="text-align:center">Diagnostic gratuit</p>
-    <h2 class="section-title a-up d1" style="text-align:center">
-      Où en êtes-vous <span class="grad-text">exactement&nbsp;?</span>
-    </h2>
-    <p class="section-body a-up d2" style="text-align:center;max-width:640px;margin:0 auto 2.4rem">
-      Deux questions, vingt secondes. Vous saurez quelle solution correspond à votre situation.
-    </p>
-
-    <div class="diag-box a-up d3">
-      <div class="diag-progres" id="diagProgres">
-        <div class="diag-barre faite"></div>
-        <div class="diag-barre"></div>
-      </div>
-
-      <div class="diag-etape active" data-etape="0">
-        <p class="diag-q">Combien de personnes doivent accéder à l'outil&nbsp;?</p>
-        <div class="diag-opts">
-          <button class="diag-opt" data-cle="postes" data-val="seul">Moi seul<small>Je tiens tout moi-même</small></button>
-          <button class="diag-opt" data-cle="postes" data-val="petit">Deux à cinq personnes<small>Des gérants ou des vendeurs</small></button>
-          <button class="diag-opt" data-cle="postes" data-val="equipe">Plus de cinq, avec des services distincts<small>Comptabilité, stock, commercial…</small></button>
-        </div>
-      </div>
-
-      <div class="diag-etape" data-etape="1">
-        <p class="diag-q">Qu'est-ce qui vous pèse le plus&nbsp;?</p>
-        <div class="diag-opts">
-          <button class="diag-opt" data-cle="douleur" data-val="stock">Savoir ce qu'il me reste en stock<small>Ruptures, pertes, vols</small></button>
-          <button class="diag-opt" data-cle="douleur" data-val="pilotage">Savoir si je gagne vraiment de l'argent<small>Marges, trésorerie, dépenses</small></button>
-          <button class="diag-opt" data-cle="douleur" data-val="banque">Obtenir un financement bancaire<small>Monter un dossier crédible</small></button>
-        </div>
-      </div>
-
-      <div class="diag-etape" data-etape="2">
-        <div class="diag-verdict" id="diagVerdict"></div>
-        <div class="diag-actions">
-          <a href="#" class="btn-primary" id="diagWhatsapp">En parler sur WhatsApp</a>
-          <button class="diag-relancer" onclick="diagReset()">Recommencer</button>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1319,80 +1217,6 @@
     });
   }, { threshold: 0.5 });
   document.querySelectorAll('.stat-num[data-target]').forEach(el => cntObs.observe(el));
-
-/* ── DIAGNOSTIC ─────────────────────────────────────────
-     Aucune donnée n'est envoyée : tout est calculé dans le navigateur.
-     Le résultat sert à pré-remplir un message WhatsApp que le visiteur
-     décide, ou non, d'envoyer. */
-  const diagReponses = {};
-  let diagEtape = 0;
-
-  const diagEtapes  = () => document.querySelectorAll('.diag-etape');
-  const diagBarres  = () => document.querySelectorAll('.diag-barre');
-
-  function diagAfficher(n) {
-    diagEtapes().forEach(e => e.classList.toggle('active', +e.dataset.etape === n));
-    diagBarres().forEach((b, i) => b.classList.toggle('faite', i <= Math.min(n, 1)));
-    diagEtape = n;
-  }
-
-  function diagReset() {
-    for (const k in diagReponses) delete diagReponses[k];
-    diagAfficher(0);
-  }
-
-  document.querySelectorAll('.diag-opt').forEach(btn => {
-    btn.addEventListener('click', () => {
-      diagReponses[btn.dataset.cle] = btn.dataset.val;
-      if (diagEtape < 1) { diagAfficher(diagEtape + 1); }
-      else { diagVerdict(); diagAfficher(2); }
-    });
-  });
-
-  function diagVerdict() {
-    const r = diagReponses;
-
-    /* Niveau recommandé */
-    let niveau, pourquoi, lien = '';
-    if (r.postes === 'equipe') {
-      niveau = 'Niveau 1 — ERP complet';
-      pourquoi = 'Plusieurs services à coordonner et des collaborateurs qui accèdent au système en même temps : il vous faut un socle complet, avec comptabilité SYSCOHADA et droits d\'accès par rôle.';
-      lien = ' <a href="erp.html" style="color:var(--blue);font-weight:600">Voir l\'ERP →</a>';
-    } else if (r.postes === 'petit' || r.douleur === 'stock') {
-      niveau = 'Niveau 2 — TekNikaisse';
-      pourquoi = 'Un point de vente physique avec plusieurs personnes en caisse : logiciel de caisse, codes-barres, imprimante thermique et stock en temps réel, le tout fonctionnant même sans internet.';
-      lien = ' <a href="teknikaisse.html" style="color:var(--blue);font-weight:600">Voir TekNikaisse →</a>';
-    } else {
-      niveau = 'Niveau 3 — AgNika';
-      pourquoi = 'Vous tenez votre activité seul, depuis votre téléphone : une application installable, qui marche sans connexion, avec ticket par WhatsApp et suivi à distance.';
-      lien = ' <a href="agnika.html" style="color:var(--blue);font-weight:600">Voir AgNika →</a>';
-    }
-
-    /* Ce qui pèse le plus */
-    const reponses = {
-      stock: "Le stock se met à jour à chaque vente, et les écarts — casse, perte, vol — sont tracés avec leur motif. Vous savez ce qui reste, et où c'est parti.",
-      pilotage: "Marges réelles par produit, dépenses par nature, solde de trésorerie : vous ne découvrez plus un problème après coup, vous le voyez venir.",
-      banque: "Votre activité enregistrée au fil de l'eau produit un historique daté et infalsifiable. Le jour de la demande de crédit, le dossier s'extrait en quelques clics.",
-    };
-
-    document.getElementById('diagVerdict').innerHTML =
-      '<h4>Votre situation</h4>' +
-      '<div class="ligne"><span class="cle">Notre solution</span><span class="val">' + niveau + lien + '</span></div>' +
-      '<p style="margin-top:1.1rem;line-height:1.65">' + pourquoi + '</p>' +
-      '<p style="margin-top:.9rem;line-height:1.65"><strong style="color:var(--text)">Sur votre priorité :</strong> ' + reponses[r.douleur] + '</p>' +
-      '<p style="margin-top:1.1rem;font-size:.82rem;color:var(--text-muted);line-height:1.5">' +
-      'Ce diagnostic est indicatif et repose sur vos réponses. Il ne remplace pas l\'avis d\'un expert-comptable, ' +
-      'notamment pour la validation de vos états financiers.</p>';
-
-    const texte =
-      'Bonjour Teknika,\n\nJ\'ai fait le diagnostic sur votre site :\n' +
-      '• Accès : ' + (document.querySelector('[data-cle=postes][data-val=' + r.postes + ']').childNodes[0].textContent.trim()) + '\n' +
-      '• Priorité : ' + (document.querySelector('[data-cle=douleur][data-val=' + r.douleur + ']').childNodes[0].textContent.trim()) + '\n' +
-      '• Solution suggérée : ' + niveau + '\n\nJ\'aimerais en discuter.';
-
-    document.getElementById('diagWhatsapp').href =
-      'https://wa.me/2250584682172?text=' + encodeURIComponent(texte);
-  }
 
   function handleSubmit(e) {
     e.preventDefault();
